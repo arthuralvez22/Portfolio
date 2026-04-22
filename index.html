@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arthur Alves — Portfólio</title>
+    <style>
+        @font-face {
+            font-family: "Nevera";
+            src: url("GODOFWAR.TTF") format("truetype");
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --red: #F42328;
+            --black: #0D0D0C;
+            --white: #ECEFF1;
+            --gray: #1a1a19;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 3rem;
+            background: rgba(13,13,12,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(244,35,40,0.2);
+            z-index: 999;
+        }
+
+        .navbar-logo {
+            font-family: "Nevera", serif;
+            font-size: 22px;
+            color: var(--red);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .navbar a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .navbar ul a:hover { color: var(--red); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(244,35,40,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: "Nevera", serif;
+            font-size: clamp(60px, 10vw, 120px);
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero h1 span { color: var(--red); }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vw, 22px);
+            color: rgba(236,239,241,0.5);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.6s forwards;
+        }
+
+        .typing-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s forwards;
+        }
+
+        .typing-label {
+            font-size: 14px;
+            color: rgba(236,239,241,0.4);
+            letter-spacing: 1px;
+        }
+
+        .typing {
+            font-size: 18px;
+            color: var(--red);
+            font-family: 'Georgia', serif;
+            border-right: 2px solid var(--red);
+            padding-right: 4px;
+            min-height: 1.4em;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 1s forwards;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-family: "Nevera", serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--red);
+            outline: 2px solid var(--red);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            outline: 2px solid rgba(236,239,241,0.3);
+        }
+
+        .btn-outline:hover {
+            outline-color: var(--red);
+            color: var(--red);
+        }
+
+        /* ── SECTION BASE ── */
+        section {
+            padding: 6rem 3rem;
+            position: relative;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: "Nevera", serif;
+            font-size: clamp(36px, 5vw, 60px);
+            color: var(--white);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0;
+            width: 60px; height: 3px;
+            background: var(--red);
+            border-radius: 2px;
+        }
+
+        /* ── SOBRE ── */
+        #sobre { background: var(--gray); }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+        }
+
+        .sobre-texto p {
+            color: rgba(236,239,241,0.75);
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 1.25rem;
+        }
+
+        .sobre-texto span {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .sobre-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: rgba(244,35,40,0.08);
+            border: 1px solid rgba(244,35,40,0.2);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .info-card h4 {
+            font-family: "Nevera", serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--red);
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            color: rgba(236,239,241,0.7);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ── SKILLS ── */
+        #servicos { background: var(--black); }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+        }
+
+        .skill-card {
+            background: var(--gray);
+            border: 1px solid rgba(244,35,40,0.15);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-name {
+            font-family: "Nevera", serif;
+            font-size: 18px;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .skill-pct {
+            font-size: 13px;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .barra {
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .progresso {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--red), #ff6b6b);
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* ── CONTATO ── */
+        #contato {
+            background: var(--gray);
+            text-align: center;
+        }
+
+        #contato .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .contato-sub {
+            color: rgba(236,239,241,0.5);
+            font-size: 16px;
+            margin-bottom: 2.5rem;
+        }
+
+        .contato-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contato-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            background: rgba(244,35,40,0.1);
+            border: 1px solid rgba(244,35,40,0.3);
+            border-radius: 8px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .contato-link:hover {
+            background: var(--red);
+            color: black;
+            border-color: var(--red);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(244,35,40,0.15);
+            color: rgba(236,239,241,0.25);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* ── ANIMAÇÕES ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#home" class="navbar-logo">AA</a>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Skills</a></li>
+        <li><a href="#contato">Contato</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <p class="hero-tag">Portfólio — 2026</p>
+    <h1>Arthur <span>Alves</span></h1>
+    <p class="hero-sub">Desenvolvedor Web & Entusiasta de CyberSegurança</p>
+    <div class="typing-wrap">
+        <span class="typing-label">→</span>
+        <span class="typing"></span>
+    </div>
+    <div class="hero-btns">
+        <a href="#sobre" class="btn btn-primary">Sobre mim</a>
+        <a href="#contato" class="btn btn-outline">Contato</a>
+    </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+    <p class="section-tag reveal">Quem sou eu</p>
+    <h2 class="section-title reveal">Sobre Mim</h2>
+    <div class="sobre-grid">
+        <div class="sobre-texto reveal">
+            <p>Meu objetivo é me tornar um <span>profissional de CyberSegurança</span>, atuando na proteção de sistemas, análise de vulnerabilidades e resposta a incidentes.</p>
+            <p>Tenho interesse especial em <span>Ethical Hacking</span> e <span>Pentest</span> — a ideia de pensar como um atacante para defender melhor os sistemas me fascina.</p>
+            <p>Estou estudando para obter certificações como a <span>CompTIA Security+</span> e futuramente a <span>CEH</span>. Acredito que a tecnologia deve ser usada para proteger pessoas.</p>
+        </div>
+        <div class="sobre-info reveal">
+            <div class="info-card">
+                <h4>Foco atual</h4>
+                <p>CyberSegurança, Pentest e desenvolvimento web com HTML, CSS e JavaScript.</p>
+            </div>
+            <div class="info-card">
+                <h4>Objetivo</h4>
+                <p>Trabalhar como analista de segurança ou ethical hacker em um ambiente desafiador.</p>
+            </div>
+            <div class="info-card">
+                <h4>Certificações</h4>
+                <p>Estudando para CompTIA Security+ e CEH.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="servicos">
+    <p class="section-tag reveal">O que eu sei</p>
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">HTML</span>
+                <span class="skill-pct">80%</span>
+            </div>
+            <div class="barra"><div class="progresso" data-width="80"></div></div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">CSS</span>
+                <span class="skill-pct">70%</span>
+            </div>
+            <div class="barra"><div class="progresso" data-width="70"></div></div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-pct">50%</span>
+            </div>
+            <div class="barra"><div class="progresso" data-width="50"></div></div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">CyberSeg</span>
+                <span class="skill-pct">40%</span>
+            </div>
+            <div class="barra"><div class="progresso" data-width="40"></div></div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">Linux</span>
+                <span class="skill-pct">55%</span>
+            </div>
+            <div class="barra"><div class="progresso" data-width="55"></div></div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">Networking</span>
+                <span class="skill-pct">45%</span>
+            </div>
+            <div class="barra"><div class="progresso" data-width="45"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+    <p class="section-tag reveal">Fale comigo</p>
+    <h2 class="section-title reveal">Contato</h2>
+    <p class="contato-sub reveal">Quer conversar sobre projetos ou oportunidades?</p>
+    <div class="contato-links reveal">
+        <a href="mailto:arthur@email.com" class="contato-link">✉ Email</a>
+        <a href="https://github.com" target="_blank" class="contato-link">⌥ GitHub</a>
+        <a href="https://linkedin.com" target="_blank" class="contato-link">in LinkedIn</a>
+    </div>
+</section>
+
+<footer>
+    © 2025 Arthur Alves — Todos os direitos reservados
+</footer>
+
+<script>
+    // Texto digitando
+    const textos = ["Desenvolvedor Web", "Entusiasta de CyberSegurança", "Estudante de Pentest"];
+    let i = 0, j = 0, deletando = false;
+    const el = document.querySelector(".typing");
+
+    function digitar() {
+        const texto = textos[i];
+        if (!deletando) {
+            el.textContent = texto.substring(0, j++);
+            if (j > texto.length) { deletando = true; setTimeout(digitar, 1500); return; }
+        } else {
+            el.textContent = texto.substring(0, j--);
+            if (j < 0) { deletando = false; i = (i + 1) % textos.length; }
+        }
+        setTimeout(digitar, deletando ? 50 : 90);
+    }
+    digitar();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                // Animar barras quando visíveis
+                e.target.querySelectorAll('.progresso').forEach(b => {
+                    b.style.width = b.dataset.width + '%';
+                });
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Barras visíveis no load se já na tela
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.skill-card').forEach(card => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                card.querySelectorAll('.progresso').forEach(b => {
+                    b.style.width = b.dataset.width + '%';
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
